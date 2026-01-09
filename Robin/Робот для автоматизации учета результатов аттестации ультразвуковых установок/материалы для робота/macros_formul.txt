@@ -1,0 +1,52 @@
+Sub макрос1()
+   
+    Dim wordApp As Object
+    Dim wordDoc As Object
+    Dim equation As Object
+    
+    ' Check if Word application is running
+    On Error Resume Next
+    Set wordApp = GetObject(, "Word.Application")
+    On Error GoTo 0
+    
+    ' If Word application is not running, create a new instance
+    If wordApp Is Nothing Then
+        Set wordApp = CreateObject("Word.Application")
+    End If
+    
+    ' Open the Word document
+    On Error Resume Next
+    Set wordDoc = wordApp.Documents.Open("C:\Users\локалка\Desktop\ПротоколМАRPA.docx")
+    On Error GoTo 0
+    
+    ' Check if the document was opened successfully
+    If wordDoc Is Nothing Then
+        MsgBox "Failed to open the Word document.", vbExclamation
+        Exit Sub
+    End If
+    
+    ' Check if there are equations in the document
+    If wordDoc.OMaths.Count = 0 Then
+        MsgBox "No equations found in the document.", vbInformation
+        wordDoc.Close
+        wordApp.Quit
+        Exit Sub
+    End If
+    
+    ' Delete the first equation in the document
+    Set equation = wordDoc.OMaths.Item(1)
+    equation.Range.Delete
+    Set equation = wordDoc.OMaths.Item(2)
+    equation.Range.Delete
+    Set equation = wordDoc.OMaths.Item(2)
+    equation.Range.Delete
+    ' Save and close the document
+    wordDoc.Save
+    wordDoc.Close
+    wordApp.Quit
+    
+    ' Clean up
+    Set equation = Nothing
+    Set wordDoc = Nothing
+    Set wordApp = Nothing
+End Sub

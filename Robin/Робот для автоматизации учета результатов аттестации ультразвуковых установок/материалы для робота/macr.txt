@@ -1,0 +1,14 @@
+Sub macops()
+    Range("C1:C5").Select
+    With Selection
+        .HorizontalAlignment = xlCenter
+        .WrapText = True
+        .Orientation = 0
+        .AddIndent = False
+        .IndentLevel = 0
+        .ShrinkToFit = False
+        .ReadingOrder = xlContext
+        .MergeCells = False
+    End With
+    Selection.Merge
+End Sub

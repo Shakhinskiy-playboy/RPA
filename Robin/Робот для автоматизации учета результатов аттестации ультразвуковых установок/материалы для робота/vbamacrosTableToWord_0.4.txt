@@ -1,0 +1,39 @@
+Sub CopyToWord()
+    Dim wdApp As Object
+    Dim wdDoc As Object
+    Dim excelApp As Object
+    Dim excelBook As Object
+    Dim excelSheet As Object
+    Dim excelRange As Object
+    Dim wordRange As Object
+    Dim mytable As Object
+    Const wdAutoFitWindow = 2
+    Set excelApp = CreateObject("Excel.Application")
+    Set excelBook = excelApp.Workbooks.Open("C:\Users\локалка\Desktop\таблицаМА.xlsm")
+    
+    Set stepRange = excelBook.Sheets("Лист1").Range("A1:C5")
+    
+    Set wdApp = CreateObject("Word.Application")
+    wdApp.Visible = True
+    
+    Set wdDoc = wdApp.Documents.Open("C:\Users\локалка\Desktop\тестМА.docx")
+    stepRange.Copy
+    wdDoc.Bookmarks("таблица").Range.PasteExcelTable LinkedToExcel:=False, WordFormatting:=False, RTF:=False
+    excelApp.CutCopyMode = False
+  
+    For Each mytable In wdDoc.tables
+    mytable.AutoFitBehavior wdAutoFitWindow
+    Next
+
+    excelBook.Close SaveChanges:=False
+    excelApp.Quit
+    Set excelRange = Nothing
+    Set excelSheet = Nothing
+    Set excelBook = Nothing
+    Set excelApp = Nothing
+    
+    wdDoc.Close SaveChanges:=True
+    wdApp.Quit
+    Set wdDoc = Nothing
+    Set wdApp = Nothing
+End Sub
